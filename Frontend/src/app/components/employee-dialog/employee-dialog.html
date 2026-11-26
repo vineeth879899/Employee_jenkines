@@ -1,0 +1,135 @@
+<div class="dialog-header">
+
+    <h2 mat-dialog-title>
+        {{ isEditMode ? 'Edit Employee' : 'Add Employee' }}
+    </h2>
+
+</div>
+
+<mat-dialog-content>
+
+    <form [formGroup]="employeeForm">
+
+        <div class="form-grid">
+
+            <!-- Employee Name -->
+            <mat-form-field appearance="outline">
+                <mat-label>Employee Name</mat-label>
+
+                <input matInput formControlName="name" placeholder="Enter employee name">
+
+                <mat-error *ngIf="employeeForm.get('name')?.hasError('required')">
+                    Name is required
+                </mat-error>
+
+                <mat-error *ngIf="employeeForm.get('name')?.hasError('minlength')">
+                    Minimum 2 characters required
+                </mat-error>
+            </mat-form-field>
+
+            <!-- Email -->
+            <mat-form-field appearance="outline">
+                <mat-label>Email</mat-label>
+
+                <input matInput type="email" formControlName="email" placeholder="Enter email">
+
+                <mat-error *ngIf="employeeForm.get('email')?.hasError('required')">
+                    Email is required
+                </mat-error>
+
+                <mat-error *ngIf="employeeForm.get('email')?.hasError('email')">
+                    Enter a valid email address
+                </mat-error>
+            </mat-form-field>
+
+            <!-- Phone -->
+            <mat-form-field appearance="outline">
+                <mat-label>Phone Number</mat-label>
+
+                <input matInput formControlName="phone" maxlength="10" placeholder="10-digit mobile number">
+
+                <mat-error *ngIf="employeeForm.get('phone')?.hasError('required')">
+                    Phone is required
+                </mat-error>
+
+                <mat-error *ngIf="employeeForm.get('phone')?.hasError('pattern')">
+                    Enter a valid 10-digit phone number
+                </mat-error>
+            </mat-form-field>
+
+            <!-- Salary -->
+            <mat-form-field appearance="outline">
+                <mat-label>Salary</mat-label>
+
+                <input matInput type="number" formControlName="salary" placeholder="Enter salary">
+
+                <mat-error *ngIf="employeeForm.get('salary')?.hasError('required')">
+                    Salary is required
+                </mat-error>
+
+                <mat-error *ngIf="employeeForm.get('salary')?.hasError('min')">
+                    Salary cannot be negative
+                </mat-error>
+            </mat-form-field>
+
+            <!-- Department -->
+            <mat-form-field appearance="outline">
+                <mat-label>Department</mat-label>
+
+                <mat-select formControlName="departmentId">
+
+                    <mat-option *ngFor="let department of data.departments" [value]="department.departmentId">
+
+                        {{ department.departmentName }}
+
+                    </mat-option>
+
+                </mat-select>
+
+                <mat-error>
+                    Department is required
+                </mat-error>
+            </mat-form-field>
+
+            <!-- Joining Date -->
+            <mat-form-field appearance="outline">
+                <mat-label>Joining Date</mat-label>
+
+                <input matInput type="date" formControlName="joiningDate">
+
+                <mat-error>
+                    Joining date is required
+                </mat-error>
+            </mat-form-field>
+
+        </div>
+
+        <!-- Status -->
+        <mat-checkbox formControlName="isActive">
+            Employee Active
+        </mat-checkbox>
+
+    </form>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+
+    <button mat-stroked-button type="button" (click)="cancel()" [disabled]="loading">
+
+        Cancel
+
+    </button>
+
+    <button mat-raised-button color="primary" type="button" (click)="saveEmployee()" [disabled]="loading">
+
+        {{ loading
+        ? 'Saving...'
+        : isEditMode
+        ? 'Update Employee'
+        : 'Save Employee'
+        }}
+
+    </button>
+
+</mat-dialog-actions>

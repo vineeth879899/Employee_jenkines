@@ -1,0 +1,323 @@
+<div class="employee-page">
+
+    <!-- Header -->
+    <div class="page-header">
+
+        <div>
+            <h1>Employee Management</h1>
+            <p>Manage employees, information and departments</p>
+        </div>
+
+        <button mat-raised-button color="primary" (click)="addEmployee()">
+
+            <mat-icon>add</mat-icon>
+            Add Employee
+
+        </button>
+
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-card">
+
+        <div class="filter-grid">
+
+            <!-- Search -->
+            <mat-form-field appearance="outline">
+                <mat-label>Search employee</mat-label>
+
+                <input matInput [(ngModel)]="search" placeholder="Name or email">
+
+                <mat-icon matSuffix>search</mat-icon>
+            </mat-form-field>
+
+            <!-- Department -->
+            <mat-form-field appearance="outline">
+                <mat-label>Department</mat-label>
+
+                <mat-select [(ngModel)]="departmentId">
+
+                    <mat-option [value]="null">
+                        All Departments
+                    </mat-option>
+
+                    <mat-option *ngFor="let department of departments" [value]="department.departmentId">
+
+                        {{ department.departmentName }}
+
+                    </mat-option>
+
+                </mat-select>
+            </mat-form-field>
+
+            <!-- Status -->
+            <mat-form-field appearance="outline">
+                <mat-label>Status</mat-label>
+
+                <mat-select [(ngModel)]="isActive">
+
+                    <mat-option [value]="null">
+                        All Status
+                    </mat-option>
+
+                    <mat-option [value]="true">
+                        Active
+                    </mat-option>
+
+                    <mat-option [value]="false">
+                        Inactive
+                    </mat-option>
+
+                </mat-select>
+            </mat-form-field>
+
+            <!-- Minimum Salary -->
+            <mat-form-field appearance="outline">
+                <mat-label>Min Salary</mat-label>
+
+                <input matInput type="number" [(ngModel)]="minSalary">
+            </mat-form-field>
+
+            <!-- Maximum Salary -->
+            <mat-form-field appearance="outline">
+                <mat-label>Max Salary</mat-label>
+
+                <input matInput type="number" [(ngModel)]="maxSalary">
+            </mat-form-field>
+
+        </div>
+
+        <div class="filter-actions">
+
+            <button mat-raised-button color="primary" (click)="searchEmployees()">
+
+                <mat-icon>search</mat-icon>
+                Search
+
+            </button>
+
+            <button mat-stroked-button (click)="clearFilters()">
+
+                <mat-icon>refresh</mat-icon>
+                Clear
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Error -->
+    <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-container" *ngIf="loading">
+        <mat-spinner diameter="40"></mat-spinner>
+    </div>
+
+    <!-- Employee Table -->
+    <div class="table-container" *ngIf="!loading">
+
+        <table mat-table [dataSource]="employees" class="employee-table">
+
+            <!-- ID -->
+            <ng-container matColumnDef="employeeId">
+
+                <th mat-header-cell *matHeaderCellDef>
+                    ID
+                </th>
+
+                <td mat-cell *matCellDef="let employee">
+                    {{ employee.employeeId }}
+                </td>
+
+            </ng-container>
+
+            <!-- Name -->
+            <ng-container matColumnDef="name">
+
+                <th mat-header-cell *matHeaderCellDef>
+                    <span (click)="sort('Name')" class="sortable">
+                        Name
+                    </span>
+                </th>
+
+                <td mat-cell *matCellDef="let employee">
+                    {{ employee.name }}
+                </td>
+
+            </ng-container>
+
+            <!-- Email -->
+            <ng-container matColumnDef="email">
+
+                <th mat-header-cell *matHeaderCellDef>
+                    <span (click)="sort('Email')" class="sortable">
+                        Email
+                    </span>
+                </th>
+
+                <td mat-cell *matCellDef="let employee">
+                    {{ employee.email }}
+                </td>
+
+            </ng-container>
+
+            <!-- Phone -->
+            <ng-container matColumnDef="phone">
+
+                <th mat-header-cell *matHeaderCellDef>
+                    Phone
+                </th>
+
+                <td mat-cell *matCellDef="let employee">
+                    {{ employee.phone }}
+                </td>
+
+            </ng-container>
+
+            <!-- Salary -->
+            <ng-container matColumnDef="salary">
+
+                <th mat-header-cell *matHeaderCellDef>
+                    <span (click)="sort('Salary')" class="sortable">
+                        Salary
+                    </span>
+                </th>
+
+                <td mat-cell *matCellDef="let employee">
+                    {{ employee.salary | currency:'INR':'symbol':'1.0-0' }}
+                </td>
+
+            </ng-container>
+
+            <!-- Department -->
+            <ng-container matColumnDef="departmentName">
+
+                <th mat-header-cell *matHeaderCellDef>
+                    Department
+                </th>
+
+                <td mat-cell *matCellDef="let employee">
+                    {{ employee.departmentName }}
+                </td>
+
+            </ng-container>
+
+            <!-- Joining Date -->
+            <ng-container matColumnDef="joiningDate">
+
+                <th mat-header-cell *matHeaderCellDef>
+                    Joining Date
+                </th>
+
+                <td mat-cell *matCellDef="let employee">
+                    {{ employee.joiningDate | date:'dd-MM-yyyy' }}
+                </td>
+
+            </ng-container>
+
+            <!-- Status -->
+            <ng-container matColumnDef="status">
+
+                <th mat-header-cell *matHeaderCellDef>
+                    Status
+                </th>
+
+                <td mat-cell *matCellDef="let employee">
+
+                    <span class="status-badge" [class.active]="employee.isActive" [class.inactive]="!employee.isActive">
+
+                        {{ employee.isActive ? 'Active' : 'Inactive' }}
+
+                    </span>
+
+                </td>
+
+            </ng-container>
+
+            <!-- Actions -->
+            <ng-container matColumnDef="actions">
+
+                <th mat-header-cell *matHeaderCellDef>
+                    Actions
+                </th>
+
+                <td mat-cell *matCellDef="let employee">
+
+                    <button mat-icon-button color="primary" (click)="editEmployee(employee)" matTooltip="Edit">
+
+                        <mat-icon>edit</mat-icon>
+
+                    </button>
+
+                    <button mat-icon-button color="warn" (click)="deleteEmployee(employee)" matTooltip="Delete">
+
+                        <mat-icon>delete</mat-icon>
+
+                    </button>
+
+                </td>
+
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+        </table>
+
+        <!-- Empty state -->
+        <div class="empty-message" *ngIf="employees.length === 0">
+            No employees found.
+        </div>
+
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination-container" *ngIf="!loading && totalRecords > 0">
+
+        <div class="pagination-info">
+            Total Records: {{ totalRecords }}
+        </div>
+
+        <div class="pagination-controls">
+
+            <button mat-stroked-button [disabled]="pageNumber === 1" (click)="changePage(pageNumber - 1)">
+
+                Previous
+
+            </button>
+
+            <span>
+                Page {{ pageNumber }} of {{ totalPages }}
+            </span>
+
+            <button mat-stroked-button [disabled]="pageNumber >= totalPages" (click)="changePage(pageNumber + 1)">
+
+                Next
+
+            </button>
+
+        </div>
+
+        <mat-form-field appearance="outline" class="page-size-field">
+
+            <mat-label>Page Size</mat-label>
+
+            <mat-select [value]="pageSize" (selectionChange)="changePageSize($event.value)">
+
+                <mat-option [value]="5">5</mat-option>
+                <mat-option [value]="10">10</mat-option>
+                <mat-option [value]="20">20</mat-option>
+                <mat-option [value]="50">50</mat-option>
+
+            </mat-select>
+
+        </mat-form-field>
+
+    </div>
+
+</div>

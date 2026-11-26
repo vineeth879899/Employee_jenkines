@@ -1,0 +1,29 @@
+.dialog-title {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+mat-dialog-content {
+    padding-top: 15px !important;
+    min-width: 350px;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.status-section {
+    margin: 10px 0 15px;
+}
+
+mat-dialog-actions {
+    padding: 15px 0 5px;
+    gap: 8px;
+}
+
+@media (max-width: 500px) {
+    mat-dialog-content {
+        min-width: auto;
+    }
+}

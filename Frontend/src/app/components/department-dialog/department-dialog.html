@@ -1,0 +1,54 @@
+<h2 mat-dialog-title class="dialog-title">
+    {{ isEditMode ? 'Edit Department' : 'Add Department' }}
+</h2>
+
+<mat-dialog-content>
+
+    <form [formGroup]="departmentForm">
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Department Name</mat-label>
+
+            <input matInput formControlName="departmentName" placeholder="Enter department name" maxlength="100" />
+
+            <mat-error *ngIf="departmentForm.get('departmentName')?.hasError('required')">
+                Department name is required
+            </mat-error>
+
+            <mat-error *ngIf="departmentForm.get('departmentName')?.hasError('minlength')">
+                Department name must contain at least 2 characters
+            </mat-error>
+
+            <mat-error *ngIf="departmentForm.get('departmentName')?.hasError('maxlength')">
+                Maximum 100 characters allowed
+            </mat-error>
+        </mat-form-field>
+
+        <div class="status-section">
+            <mat-checkbox formControlName="isActive">
+                Department is Active
+            </mat-checkbox>
+        </div>
+
+    </form>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+
+    <button mat-button type="button" (click)="cancel()" [disabled]="loading">
+        Cancel
+    </button>
+
+    <button mat-raised-button color="primary" type="button" (click)="saveDepartment()"
+        [disabled]="loading || departmentForm.invalid">
+
+        {{ loading
+        ? 'Saving...'
+        : isEditMode
+        ? 'Update'
+        : 'Add Department' }}
+
+    </button>
+
+</mat-dialog-actions>

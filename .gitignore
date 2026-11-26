@@ -1,0 +1,32 @@
+# Visual Studio folders - anywhere in project
+.vs/
+**/.vs/
+
+# Visual Studio files
+*.user
+*.suo
+*.vsidx
+
+# .NET generated files
+**/bin/
+**/obj/
+
+# Angular generated files
+**/node_modules/
+**/dist/
+**/.angular/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,209 @@
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <mat-sidenav-container class="sidenav-container">
+
+        <mat-sidenav mode="side" opened class="sidebar">
+
+            <div class="logo">
+                <mat-icon>business</mat-icon>
+                <span>EMS</span>
+            </div>
+
+            <mat-nav-list>
+
+                <a mat-list-item routerLink="/dashboard">
+                    <mat-icon matListItemIcon>dashboard</mat-icon>
+                    <span style="color: aliceblue;">Dashboard</span>
+                </a>
+
+                <a mat-list-item routerLink="/employees">
+                    <mat-icon matListItemIcon>people</mat-icon>
+                    <span style="color: aliceblue;">Employees</span>
+                </a>
+
+                <a mat-list-item routerLink="/departments">
+                    <mat-icon matListItemIcon>business</mat-icon>
+                    <span style="color: aliceblue;">Departments</span>
+                </a>
+
+            </mat-nav-list>
+
+            <div class="sidebar-bottom">
+
+                <button mat-button class="logout-button" (click)="logout()">
+
+                    <mat-icon>logout</mat-icon>
+                    Logout
+
+                </button>
+
+            </div>
+
+        </mat-sidenav>
+
+        <!-- Main content -->
+        <mat-sidenav-content>
+
+            <!-- Top navbar -->
+            <mat-toolbar class="top-navbar">
+
+                <span>Employee Management System</span>
+
+                <span class="spacer"></span>
+
+                <div class="user-info">
+                    <mat-icon>account_circle</mat-icon>
+                    <span>{{ userName }}</span>
+                </div>
+
+            </mat-toolbar>
+
+            <!-- Dashboard content -->
+            <div class="dashboard-content">
+
+                <h1>Dashboard</h1>
+
+                <p class="welcome-text">
+                    Welcome back, {{ userName }}!
+                </p>
+
+                <!-- Cards -->
+                <div class="dashboard-cards">
+
+                    <mat-card class="dashboard-card">
+                        <mat-icon class="card-icon employees-icon">
+                            people
+                        </mat-icon>
+
+                        <h2>Employees</h2>
+
+                        <p>Manage employee records</p>
+
+                        <button mat-raised-button color="primary" routerLink="/employees">
+                            View Employees
+                        </button>
+                    </mat-card>
+
+                    <mat-card class="dashboard-card">
+                        <mat-icon class="card-icon departments-icon">
+                            business
+                        </mat-icon>
+
+                        <h2>Departments</h2>
+
+                        <p>Manage departments</p>
+
+                        <button mat-raised-button color="primary" routerLink="/departments">
+                            View Departments
+                        </button>
+                    </mat-card>
+
+                    <mat-card class="dashboard-card">
+                        <mat-icon class="card-icon security-icon">
+                            security
+                        </mat-icon>
+
+                        <h2>Security</h2>
+
+                        <p>JWT authentication enabled</p>
+
+                        <button mat-button color="primary">
+                            Protected Application
+                        </button>
+                    </mat-card>
+
+                </div>
+
+
+
+
+
+                <!-- Statistics Section -->
+
+                <div class="statistics-section">
+
+                    <h2>Overview</h2>
+
+                    <div *ngIf="loading" class="loading-message">
+                        Loading dashboard statistics...
+                    </div>
+
+                    <div *ngIf="errorMessage" class="error-message">
+                        {{ errorMessage }}
+                    </div>
+
+                    <div class="statistics-cards" *ngIf="dashboardData">
+
+                        <!-- Total Employees -->
+                        <mat-card class="statistics-card employee-stat-card">
+
+                            <div class="statistics-card-header">
+                                <span>Total Employees</span>
+
+                                <mat-icon>people</mat-icon>
+                            </div>
+
+                            <h1>{{ dashboardData.totalEmployees }}</h1>
+
+                            <p>Employees registered in the system</p>
+
+                        </mat-card>
+
+                        <!-- Total Departments -->
+                        <mat-card class="statistics-card department-stat-card">
+
+                            <div class="statistics-card-header">
+                                <span>Total Departments</span>
+
+                                <mat-icon>business</mat-icon>
+                            </div>
+
+                            <h1>{{ dashboardData.totalDepartments }}</h1>
+
+                            <p>Departments available</p>
+
+                        </mat-card>
+
+                        <!-- Active Employees -->
+                        <mat-card class="statistics-card active-stat-card">
+
+                            <div class="statistics-card-header">
+                                <span>Active Employees</span>
+
+                                <mat-icon>check_circle</mat-icon>
+                            </div>
+
+                            <h1>{{ dashboardData.activeEmployees }}</h1>
+
+                            <p>Currently active employees</p>
+
+                        </mat-card>
+
+                        <!-- Average Salary -->
+                        <mat-card class="statistics-card salary-stat-card">
+
+                            <div class="statistics-card-header">
+                                <span>Average Salary</span>
+
+                                <mat-icon>payments</mat-icon>
+                            </div>
+
+                            <h1>
+                                {{ dashboardData.averageSalary | currency:'INR':'symbol':'1.0-0' }}
+                            </h1>
+
+                            <p>Average employee salary</p>
+
+                        </mat-card>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </mat-sidenav-content>
+
+    </mat-sidenav-container>
+
+</div>

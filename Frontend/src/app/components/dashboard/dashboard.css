@@ -1,0 +1,277 @@
+.dashboard-layout {
+    height: 100vh;
+}
+
+.sidenav-container {
+    height: 100%;
+}
+
+.sidebar {
+    width: 240px;
+    background: #172554;
+    color: white;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 24px;
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+}
+
+.logo mat-icon {
+    color: #60a5fa;
+    font-size: 30px;
+    width: 30px;
+    height: 30px;
+}
+
+.sidebar mat-nav-list a {
+    color: white;
+    margin: 8px 12px;
+    border-radius: 8px;
+}
+
+.sidebar mat-nav-list a mat-icon {
+    color: #93c5fd;
+}
+
+.sidebar-bottom {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+}
+
+.logout-button {
+    color: white !important;
+    margin-left: 20px;
+}
+
+.logout-button mat-icon {
+    margin-right: 8px;
+}
+
+.top-navbar {
+    background: white;
+    color: #1e293b;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+.spacer {
+    flex: 1 1 auto;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.user-info mat-icon {
+    color: #2563eb;
+}
+
+.dashboard-content {
+    padding: 30px;
+    background: #f1f5f9;
+    min-height: calc(100vh - 64px);
+}
+
+.dashboard-content h1 {
+    margin-bottom: 5px;
+    color: #1e293b;
+}
+
+.welcome-text {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.dashboard-card {
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.dashboard-card h2 {
+    margin-top: 15px;
+    color: #1e293b;
+}
+
+.dashboard-card p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.card-icon {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+}
+
+.employees-icon {
+    color: #2563eb;
+}
+
+.departments-icon {
+    color: #16a34a;
+}
+
+.security-icon {
+    color: #9333ea;
+}
+
+@media (max-width: 900px) {
+    .dashboard-cards {
+        grid-template-columns: repeat(2, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        width: 180px;
+    }
+
+    .dashboard-content {
+        padding: 15px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+
+
+
+/* Dashboard Statistics */
+
+.statistics-section {
+    margin-bottom: 35px;
+}
+
+.statistics-section h2 {
+    color: #1e293b;
+    margin-bottom: 20px;
+}
+
+.statistics-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.statistics-card {
+    padding: 22px;
+    border-radius: 12px;
+    background: white;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.statistics-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.statistics-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.statistics-card-header mat-icon {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+}
+
+.statistics-card h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 20px 0 10px;
+    color: #1e293b;
+}
+
+.statistics-card p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Card colors */
+
+.employee-stat-card {
+    border-left: 5px solid #2563eb;
+}
+
+.employee-stat-card .statistics-card-header mat-icon {
+    color: #2563eb;
+}
+
+.department-stat-card {
+    border-left: 5px solid #16a34a;
+}
+
+.department-stat-card .statistics-card-header mat-icon {
+    color: #16a34a;
+}
+
+.active-stat-card {
+    border-left: 5px solid #0d9488;
+}
+
+.active-stat-card .statistics-card-header mat-icon {
+    color: #0d9488;
+}
+
+.salary-stat-card {
+    border-left: 5px solid #9333ea;
+}
+
+.salary-stat-card .statistics-card-header mat-icon {
+    color: #9333ea;
+}
+
+/* Loading and error */
+
+.loading-message {
+    padding: 20px;
+    color: #64748b;
+}
+
+.error-message {
+    padding: 15px;
+    color: #dc2626;
+    background: #fee2e2;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* Responsive */
+
+@media (max-width: 1200px) {
+    .statistics-cards {
+        grid-template-columns: repeat(2, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .statistics-cards {
+        grid-template-columns: 1fr;
+    }
+}

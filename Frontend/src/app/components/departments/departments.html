@@ -1,0 +1,150 @@
+<div class="department-container">
+
+    <!-- Header -->
+    <div class="department-header">
+
+        <div>
+            <h1>Department Management</h1>
+            <p>Manage departments and employee assignments</p>
+        </div>
+
+        <div class="header-actions">
+
+            <button mat-stroked-button (click)="refresh()" [disabled]="loading">
+                <mat-icon>refresh</mat-icon>
+                Refresh
+            </button>
+
+            <button mat-raised-button color="primary" (click)="addDepartment()">
+                <mat-icon>add</mat-icon>
+                Add Department
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Summary -->
+    <div class="summary-card">
+
+        <div class="summary-icon">
+            <mat-icon>business</mat-icon>
+        </div>
+
+        <div>
+            <h2>{{ departments.length }}</h2>
+            <p>Total Departments</p>
+        </div>
+
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-container" *ngIf="loading">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>Loading departments...</p>
+    </div>
+
+    <!-- Error -->
+    <div class="error-message" *ngIf="errorMessage && !loading">
+        <mat-icon>error_outline</mat-icon>
+        {{ errorMessage }}
+    </div>
+
+    <!-- Table -->
+    <div class="table-container" *ngIf="!loading && !errorMessage">
+
+        <table mat-table [dataSource]="departments" class="department-table">
+
+            <!-- Department ID -->
+            <ng-container matColumnDef="departmentId">
+                <th mat-header-cell *matHeaderCellDef>ID</th>
+
+                <td mat-cell *matCellDef="let department">
+                    {{ department.departmentId }}
+                </td>
+            </ng-container>
+
+            <!-- Department Name -->
+            <ng-container matColumnDef="departmentName">
+                <th mat-header-cell *matHeaderCellDef>Department Name</th>
+
+                <td mat-cell *matCellDef="let department">
+                    <div class="department-name">
+                        <mat-icon>business</mat-icon>
+                        <span>{{ department.departmentName }}</span>
+                    </div>
+                </td>
+            </ng-container>
+
+            <!-- Employee Count -->
+            <ng-container matColumnDef="employeeCount">
+                <th mat-header-cell *matHeaderCellDef>Employees</th>
+
+                <td mat-cell *matCellDef="let department">
+                    <span class="employee-count">
+                        {{ department.employeeCount }}
+                    </span>
+                </td>
+            </ng-container>
+
+            <!-- Status -->
+            <ng-container matColumnDef="status">
+                <th mat-header-cell *matHeaderCellDef>Status</th>
+
+                <td mat-cell *matCellDef="let department">
+
+                    <span class="status-badge" [class.active]="department.isActive"
+                        [class.inactive]="!department.isActive">
+
+                        {{ department.isActive ? 'Active' : 'Inactive' }}
+
+                    </span>
+
+                </td>
+            </ng-container>
+
+            <!-- Actions -->
+            <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef>Actions</th>
+
+                <td mat-cell *matCellDef="let department">
+
+                    <button mat-icon-button color="primary" matTooltip="Edit Department"
+                        (click)="editDepartment(department)">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+
+                    <button mat-icon-button color="warn" matTooltip="Delete Department"
+                        (click)="deleteDepartment(department)">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+
+                </td>
+            </ng-container>
+
+            <!-- Header and Row -->
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+            <tr mat-row *matRowDef="let row; columns: displayedColumns">
+            </tr>
+
+        </table>
+
+        <!-- Empty State -->
+        <div class="empty-state" *ngIf="departments.length === 0">
+
+            <mat-icon>business</mat-icon>
+
+            <h3>No Departments Found</h3>
+
+            <p>Create your first department to get started.</p>
+
+            <button mat-raised-button color="primary" (click)="addDepartment()">
+                Add Department
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

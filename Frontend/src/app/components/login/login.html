@@ -1,0 +1,67 @@
+<div class="login-container">
+
+    <mat-card class="login-card">
+
+        <div class="login-header">
+            <h1>Employee Management</h1>
+            <p>Sign in to your account</p>
+        </div>
+
+        <form [formGroup]="loginForm" (ngSubmit)="login()">
+
+            <!-- Email -->
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Email Address</mat-label>
+
+                <input matInput type="email" formControlName="email" placeholder="Enter your email">
+
+                <mat-icon matSuffix>email</mat-icon>
+
+                <mat-error *ngIf="loginForm.get('email')?.hasError('required')">
+                    Email is required
+                </mat-error>
+
+                <mat-error *ngIf="loginForm.get('email')?.hasError('email')">
+                    Please enter a valid email
+                </mat-error>
+            </mat-form-field>
+
+            <!-- Password -->
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Password</mat-label>
+
+                <input matInput type="password" formControlName="password" placeholder="Enter password">
+
+                <mat-icon matSuffix>lock</mat-icon>
+
+                <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
+                    Password is required
+                </mat-error>
+
+                <mat-error *ngIf="loginForm.get('password')?.hasError('minlength')">
+                    Password must be at least 8 characters
+                </mat-error>
+            </mat-form-field>
+
+            <!-- Error message -->
+            <div class="error-message" *ngIf="errorMessage">
+                {{ errorMessage }}
+            </div>
+
+            <!-- Login button -->
+            <button mat-raised-button color="primary" type="submit" class="login-button" [disabled]="loading">
+
+                {{ loading ? 'Logging in...' : 'Login' }}
+
+            </button>
+
+        </form>
+
+        <div class="register-link">
+            Don't have an account?
+            <a routerLink="/register">Register here</a>
+        </div>
+
+    </mat-card>
+
+</div>
